@@ -26,12 +26,12 @@ public class LinkedList<T> implements List<T> {
 
     @Override
     public T get(int pos) {
-        ListNode <T> actual = this.;
+        ListNode<T> actual = this.root;
         for (int i = 0; i < pos; i++) {
             if (pos==i){
                 return actual.elem;
             }else{
-                
+                actual = actual.next;
             }
         }
         
