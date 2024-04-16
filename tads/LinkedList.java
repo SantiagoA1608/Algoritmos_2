@@ -1,23 +1,33 @@
 package tads;
 
+import java.util.*;
+
 public class LinkedList<T> implements List<T> {
-    private class ListNode<T>{
+    private int cantNodos;
+    private ListNode root;
+
+    private class ListNode{
         T elem;
-        ListNode<T> next;
-        int large=0;
+        ListNode next;
+        
     }
 
-    private ListNode<T> root;
+    public LinkedList(){
+        cantNodos = 0;
+        root = null;
+    }
 
     @Override
     public void add(T elem){
-        ListNode<T> newNode = new ListNode<>();
-        newNode.elem = elem;
+        ListNode newNode = new ListNode();
+        cantNodos++;
+        if (root == null) {
+            newNode.elem = elem;
+        }
         newNode.next = root;
         root = newNode;
-        newNode.large++;
     }
-
+    
     @Override
     public void delete(int pos) {
         // TODO Auto-generated method stub
@@ -26,7 +36,7 @@ public class LinkedList<T> implements List<T> {
 
     @Override
     public T get(int pos) {
-        ListNode<T> actual = this.root;
+        ListNode actual = this.root;
         for (int i = 0; i < pos; i++) {
             if (pos==i){
                 return actual.elem;
@@ -34,7 +44,7 @@ public class LinkedList<T> implements List<T> {
                 actual = actual.next;
             }
         }
-        
+        return;
     }
 
     @Override
