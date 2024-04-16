@@ -37,6 +37,7 @@ public class LinkedList<T> implements List<T> {
     @Override
     public T get(int pos) {
         ListNode actual = this.root;
+        if(pos<=cantNodos){
         for (int i = 0; i < pos; i++) {
             if (pos==i){
                 return actual.elem;
@@ -44,7 +45,8 @@ public class LinkedList<T> implements List<T> {
                 actual = actual.next;
             }
         }
-        return;
+    }
+        return actual.elem;
     }
 
     @Override
