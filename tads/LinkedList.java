@@ -51,7 +51,15 @@ public class LinkedList<T> implements List<T> {
 
     @Override
     public boolean exists(T elem) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'exists'");
+        ListNode actual = this.root;
+        for(int i=0; i<cantNodos;i++){
+            if(elem == actual.elem){
+                return true;
+            }else{
+                actual = actual.next;
+            }
+        }
+        return false;
+        
     }
 }
