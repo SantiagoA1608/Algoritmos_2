@@ -13,7 +13,12 @@ public class MinHeap<E, P extends Comparable<P>> implements PriorityQueue<E, P> 
       this.snd = snd;
     }
   }
-
+  public MinHeap(int size){
+    for (int i =0;i < size; i++) {
+      heap[i] = null;
+    }
+    heapSize = size;
+  }
   @Override
   public void push(E element, P priority) {
     heapSize++;
@@ -64,8 +69,7 @@ public class MinHeap<E, P extends Comparable<P>> implements PriorityQueue<E, P> 
 
   @Override
   public E top() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'top'");
+    return heap[0].;
   }
 
   @Override
