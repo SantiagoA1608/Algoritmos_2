@@ -24,14 +24,38 @@ public class OpenHashMap<K, V> implements Map<K, V> {
 
   @Override
   public boolean has(K key) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'has'");
+    int h = this.hashFunc.hash(key);
+    int pos = abs(h) % arr.length;
+    boolean ret = false;
+    ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
+    if(list == null){
+      return false;
+      
+    }else{
+      
+      if (list.contains(key)){
+        ret = true;
+      }
+    }
+    return ret;
   }
 
   @Override
   public V get(K key) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'get'");
+    int h = this.hashFunc.hash(key);
+    int pos = abs(h) % arr.length;
+    Pair<K, V> ret = new Pair<>();
+    ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
+    if(list == null){
+      return null;
+    }else{
+      for(int i= 0; i < list.size(); i++){
+        if(list.get(i).fst == key){
+          ret = list.get(i);
+        }
+      }
+    }
+    return ret.snd;
   }
 
   @Override

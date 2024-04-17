@@ -21,4 +21,8 @@ public class Pair<T1, T2> {
     this.fst = fst;
     this.snd = snd;
   }
+
+  private T1 fst(){
+    return fst;
+  }
 }
