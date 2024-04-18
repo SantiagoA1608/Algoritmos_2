@@ -69,7 +69,7 @@ public class MinHeap<E, P extends Comparable<P>> implements PriorityQueue<E, P> 
 
   @Override
   public E top() {
-    return heap[0].fst;
+    return heap[0];
   }
 
   @Override
