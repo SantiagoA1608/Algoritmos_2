@@ -30,8 +30,8 @@ public class LinkedList<T> implements List<T> {
     
     @Override
     public void delete(int pos) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
+        ListNode posi = this.root;
+        
     }
 
     @Override

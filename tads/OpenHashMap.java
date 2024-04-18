@@ -88,8 +88,10 @@ public class OpenHashMap<K, V> implements Map<K, V> {
 
   @Override
   public void delete(K key) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'delete'");
+    this.elems--;
+    int h = this.hashFunc.hash(key);
+    int pos = abs(h) % arr.length;
+    
   }
 
   @Override
