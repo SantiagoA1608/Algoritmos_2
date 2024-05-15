@@ -1,19 +1,17 @@
 package tads;
 
-public class ListGraph extends Arista{
-   public int cantNodos;
-   public [] from;
-
-   class listaArista{
-      
-   }
+public class ListGraph extends ListaArista{
+   public int cantVertices;
+   public ListaArista[] from;
 
    public ListGraph(int size){
-      cantNodos = size+1;
-      for (int i = 0; i < size; i++) {
-         from[i] = i;
-      }
-   }  
+      cantVertices = size;
+      ListaArista[] g = new ListaArista[size];
+      from = g;
+   }
+ 
+   
+
 
    
 
