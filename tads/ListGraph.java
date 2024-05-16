@@ -1,14 +1,32 @@
 package tads;
 
-public class ListGraph extends ListaArista{
-   public int cantVertices;
-   public ListaArista[] from;
+import java.util.LinkedList;
 
+public class ListGraph extends LinkedList{
+   public int cantVertices;
+   public LinkedList<Arista>[] vertices;
+
+   private class Arista{
+      int origen;
+      int destino;
+      int peso;
+      public Arista(int o,int d,int p){
+          origen = o;
+          destino = d;
+          peso = p;
+      }
+  }
    public ListGraph(int size){
       cantVertices = size;
-      ListaArista[] g = new ListaArista[size];
-      from = g;
+      LinkedList<Arista>[] g = new LinkedList[size];
+      
    }
+
+   /*public ListaArista aristasV(int V){
+      
+   }
+
+   */
  
    
 
