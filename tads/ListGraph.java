@@ -19,7 +19,7 @@ public class ListGraph{
    public ListGraph(int size){
       cantVertices = size;
       LinkedList<Arista>[] g = new LinkedList[size];
-      
+      vertices = g;
    }
 
  
