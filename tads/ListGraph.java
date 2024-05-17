@@ -15,12 +15,18 @@ public class ListGraph{
           destino = d;
           peso = p;
       }
-  }
+   }
    public ListGraph(int size){
       cantVertices = size;
       LinkedList<Arista>[] g = new LinkedList[size];
-      
+      for(int i = 1; i < size;i++){
+         g[i]= null;
+      }
+      vertices = g;
    }
+
+   
+
 
  
    
