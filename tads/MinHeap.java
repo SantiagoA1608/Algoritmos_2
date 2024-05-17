@@ -69,14 +69,12 @@ public class MinHeap<E, P extends Comparable<P>> implements PriorityQueue<E, P> 
 
   @Override
   public E top() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'pop'");
-  }
+    return (E) ((Pair) heap[1]).fst;
+}
 
   @Override
   public boolean isEmpty() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'isEmpty'");
+    return heap[0] == null;
   }
 
   @Override

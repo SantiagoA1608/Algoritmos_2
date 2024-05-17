@@ -2,7 +2,7 @@ package tads;
 
 import java.util.LinkedList;
 
-public class ListGraph extends LinkedList{
+public class ListGraph{
    public int cantVertices;
    public LinkedList<Arista>[] vertices;
 
@@ -22,11 +22,6 @@ public class ListGraph extends LinkedList{
       
    }
 
-   /*public ListaArista aristasV(int V){
-      
-   }
-
-   */
  
    
 
