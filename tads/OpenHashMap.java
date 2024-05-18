@@ -83,15 +83,15 @@ public class OpenHashMap<K, V> implements Map<K, V> {
 
   @Override
   public int size() {
-    return this.elems;
+    return elems;
   }
 
   @Override
   public void delete(K key) {
-    this.elems--;
+    elems--;
     int h = this.hashFunc.hash(key);
     int pos = abs(h) % arr.length;
-    
+    arr[pos].
   }
 
   @Override

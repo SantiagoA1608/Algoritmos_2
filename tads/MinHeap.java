@@ -74,13 +74,16 @@ public class MinHeap<E, P extends Comparable<P>> implements PriorityQueue<E, P> 
 
   @Override
   public boolean isEmpty() {
-    return heap[0] == null;
+    return heap[1] == null;
   }
 
   @Override
   public int size() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'size'");
+    int i = 1;
+    while(this.heap[i] != null){
+      i++;
+    }
+    return i-1;
   }
 
 }
