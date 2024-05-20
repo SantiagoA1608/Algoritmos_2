@@ -16,6 +16,10 @@ public class LinkedList<T> implements List<T> {
         cantNodos = 0;
         root = null;
     }
+    
+    public int cantNodos(){
+        return cantNodos;
+    }
 
     @Override
     public void add(T elem){
