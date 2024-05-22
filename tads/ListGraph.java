@@ -31,8 +31,7 @@ public class ListGraph{
    }
 
    public int cantAristas(int V){
-      int ret=0;
-      this.vertices[V].cantNodos();
+      return this.vertices[V].size();
    }
  
    

@@ -17,7 +17,7 @@ public class LinkedList<T> implements List<T> {
         root = null;
     }
     
-    public int cantNodos(){
+    public int size(){
         return cantNodos;
     }
 
