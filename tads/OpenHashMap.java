@@ -42,8 +42,7 @@ public class OpenHashMap<K, V> implements Map<K, V> {
 
   @Override
   public V get(K key) {
-    int h = this.hashFunc.hash(key);
-    int pos = abs(h) % arr.length;
+    int pos = abs(this.hashFunc.hash(key)) % arr.length;
     Pair<K, V> ret = new Pair<>();
     ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
     if (list == null) {
