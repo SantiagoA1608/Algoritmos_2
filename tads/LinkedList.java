@@ -36,7 +36,7 @@ public class LinkedList<T> implements List<T> {
     @Override
     public void delete(int pos) {
         ListNode posi = this.root;
-        
+        for(int i = 0; i<pos; )
     }
     
     public LinkedList<T> unir(LinkedList<T> b){

@@ -28,12 +28,12 @@ public class OpenHashMap<K, V> implements Map<K, V> {
     int pos = abs(h) % arr.length;
     boolean ret = false;
     ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
-    if(list == null){
+    if (list == null) {
       return false;
-      
-    }else{
-      
-      if (list.contains(key)){
+
+    } else {
+
+      if (list.contains(key)) {
         ret = true;
       }
     }
@@ -46,11 +46,11 @@ public class OpenHashMap<K, V> implements Map<K, V> {
     int pos = abs(h) % arr.length;
     Pair<K, V> ret = new Pair<>();
     ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
-    if(list == null){
+    if (list == null) {
       return null;
-    }else{
-      for(int i= 0; i < list.size(); i++){
-        if(list.get(i).fst == key){
+    } else {
+      for (int i = 0; i < list.size(); i++) {
+        if (list.get(i).fst == key) {
           ret = list.get(i);
         }
       }
