@@ -1,7 +1,5 @@
 package tads;
 
-import java.util.LinkedList;
-
 public class ListGraph {
    public int cantVertices;
    public LinkedList<Arista>[] vertices;
@@ -28,20 +26,21 @@ public class ListGraph {
    }
 
    public LinkedList<Arista> aristas(int V) {
-      LinkedList<Arista> retur = new LinkedList<Arista>();
+      LinkedList<Arista> ret = new LinkedList<Arista>();
       for (int i = 0; i < vertices[V].size(); i++) {
-         retur.add(vertices[V].get(i));
+         ret.add(vertices[V].get(i));
       }
-      return retur;
+      return ret;
    }
 
    public LinkedList<Arista> todasLasAristas() {
-      LinkedList<Arista> retur = new LinkedList<Arista>();
+      LinkedList<Arista> ret = new LinkedList<Arista>();
 
       for (int i = 0; i < vertices.length; i++) {
          LinkedList<Arista> b = this.vertices[i];
-         retur.unir();
+         ret.merge(b);
       }
+      return ret;
    }
 
 }
