@@ -12,9 +12,17 @@ public class ejercicio1 {
         OpenHashMap h = new OpenHashMap<>(h1, largo);
         for (int i = 0; i < largo; i++) {
             Scanner cadena = new Scanner(linea);
-            while(cadena.hasNext()){
-                if(cadena)
+            String estado = cadena.nextLine();
+            int key = cadena.nextInt();
+            if (estado != "E") {
+                ArrayList<String> pedidio = new ArrayList<>();
+                while (cadena.hasNext()) {
+                    h.set(key, cadena.nextLine());
+
+                }
             }
+
         }
+        s.close();
     }
 }

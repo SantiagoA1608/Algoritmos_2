@@ -90,7 +90,7 @@ public class OpenHashMap<K, V> implements Map<K, V> {
     elems--;
     int h = this.hashFunc.hash(key);
     int pos = abs(h) % arr.length;
-    arr[pos].remove()
+    arr[pos].remove();
   }
 
   @Override
