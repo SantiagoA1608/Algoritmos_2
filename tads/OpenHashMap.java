@@ -28,12 +28,12 @@ public class OpenHashMap<K, V> implements Map<K, V> {
     int pos = abs(h) % arr.length;
     boolean ret = false;
     ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
-    if(list == null){
+    if (list == null) {
       return false;
-      
-    }else{
-      
-      if (list.contains(key)){
+
+    } else {
+
+      if (list.contains(key)) {
         ret = true;
       }
     }
@@ -42,15 +42,14 @@ public class OpenHashMap<K, V> implements Map<K, V> {
 
   @Override
   public V get(K key) {
-    int h = this.hashFunc.hash(key);
-    int pos = abs(h) % arr.length;
+    int pos = abs(this.hashFunc.hash(key)) % arr.length;
     Pair<K, V> ret = new Pair<>();
     ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
-    if(list == null){
+    if (list == null) {
       return null;
-    }else{
-      for(int i= 0; i < list.size(); i++){
-        if(list.get(i).fst == key){
+    } else {
+      for (int i = 0; i < list.size(); i++) {
+        if (list.get(i).fst == key) {
           ret = list.get(i);
         }
       }
@@ -83,15 +82,15 @@ public class OpenHashMap<K, V> implements Map<K, V> {
 
   @Override
   public int size() {
-    return this.elems;
+    return elems;
   }
 
   @Override
   public void delete(K key) {
-    this.elems--;
+    elems--;
     int h = this.hashFunc.hash(key);
     int pos = abs(h) % arr.length;
-    
+    arr[pos].remove()
   }
 
   @Override

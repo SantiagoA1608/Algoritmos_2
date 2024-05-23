@@ -17,6 +17,11 @@ public class LinkedList<T> implements List<T> {
         root = null;
     }
 
+    
+    public int size(){
+        return cantNodos;
+    }
+
     @Override
     public void add(T elem){
         ListNode newNode = new ListNode();
@@ -31,9 +36,18 @@ public class LinkedList<T> implements List<T> {
     @Override
     public void delete(int pos) {
         ListNode posi = this.root;
-        
+        for(int i = 0; i<pos; i++){
+            
+        }
     }
-
+    
+    public LinkedList<T> unir(LinkedList<T> b){
+        LinkedList<T> a = this;
+        for (int i = 0; i < b.size(); i++) {
+            a.add(b.get(i));
+        }
+        return a;
+    }
     @Override
     public T get(int pos) {
         ListNode actual = this.root;
