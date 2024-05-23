@@ -1,5 +1,7 @@
 package tads;
 
+import tads.*;
+
 public interface Map<K, V> extends Iterable<Pair<K, V>> {
   public boolean has(K key);
 

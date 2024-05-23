@@ -2,7 +2,6 @@ package tads;
 
 import java.util.ArrayList;
 import java.util.Iterator;
-
 import functions.HashFunc;
 
 public class OpenHashMap<K, V> implements Map<K, V> {
@@ -90,7 +89,10 @@ public class OpenHashMap<K, V> implements Map<K, V> {
     elems--;
     int h = this.hashFunc.hash(key);
     int pos = abs(h) % arr.length;
-    arr[pos].remove();
+    ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
+    list = new ArrayList<>();
+    arr[pos] = list;
+    elems = 0;
   }
 
   @Override
