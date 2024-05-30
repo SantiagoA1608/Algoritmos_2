@@ -3,21 +3,24 @@ import java.util.*;
 import functions.HashFunc;
 import functions.IntHashFunc;
 
-public class ejercicio1 {
+public class Ejercicio1 {
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
         String linea = s.nextLine();
         int largo = Integer.parseInt(linea);
         HashFunc<Integer> h1 = new IntHashFunc();
-        OpenHashMap h = new OpenHashMap<>(h1, largo);
+        OpenHashMap<Integer, String> h = new OpenHashMap<Integer, String>(h1, largo);
         for (int i = 0; i < largo; i++) {
-            Scanner cadena = new Scanner(linea);
-            String estado = cadena.nextLine();
-            int key = cadena.nextInt();
+            String cadena = s.nextLine();
+            String[] arr = cadena.split(" ");
+            String estado = arr[0];
+            int key = Integer.parseInt(arr[1]);
             if (estado == "A") {
                 ArrayList<String> pedidio = new ArrayList<>();
-                while (cadena.hasNext()) {
-                    h.set(key, cadena.nextLine());
+                int aux = 2;
+                while ((arr.length - 1) > aux) {
+                    h.set(key, arr[aux]);
+                    aux++;
                 }
             }
             if (estado == "Q") {

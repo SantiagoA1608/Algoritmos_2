@@ -4,25 +4,18 @@ public class ListGraph {
    public int cantVertices;
    public LinkedList<Arista>[] vertices;
 
-   private class Arista {
-      int origen;
-      int destino;
-      int peso;
-
-      public Arista(int o, int d, int p) {
-         origen = o;
-         destino = d;
-         peso = p;
-      }
-   }
-
    public ListGraph(int size) {
       cantVertices = size;
-      LinkedList<Arista>[] g = new LinkedList[size];
-      for (int i = 1; i < size; i++) {
+      LinkedList<Arista>[] g = new LinkedList[size + 1];
+      for (int i = 1; i < size + 1; i++) {
          g[i] = null;
       }
       vertices = g;
+   }
+
+   public void insertArista(int o, int d, int p) {
+      Arista a = new Arista(o, d, p);
+      vertices[o].add(a);
    }
 
    public LinkedList<Arista> aristas(int V) {
@@ -42,5 +35,4 @@ public class ListGraph {
       }
       return ret;
    }
-
 }

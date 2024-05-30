@@ -1,22 +1,24 @@
 import tads.*;
 import java.util.Scanner;
 
-public class ejercicio2 {
-    public static void main(String[] args) {
+public class Ejercicio2 {
+    public static void main(String args[]) {
         Scanner s = new Scanner(System.in);
         int n = s.nextInt();
         int largo = n;
-        PriorityQueue<Integer, Integer> cp = new Heap<Integer, Integer>(n, false);
+        Heap<Integer, Integer> h = new Heap<Integer, Integer>(largo, false);
         for (int i = 0; i < n; i++) { // ingresa todas las piedras
             int piedra = s.nextInt();
-            cp.push(piedra, piedra);
+            h.push(piedra, piedra);
         }
-        while (!cp.isEmpty()) {
-            int piedra1 = cp.pop();
-            if (!cp.isEmpty()) {// checkeo que no me quede sin piedras
-                int piedra2 = cp.pop();
+        while (!h.isEmpty()) {
+            int piedra1 = h.pop();
+            if (!h.isEmpty()) {// checkeo que no me quede sin piedras
+                int piedra2 = h.pop();
                 int resto = abs((piedra1 - piedra2));
-                cp.push(resto, resto);
+                if (resto != 0 || h.isEmpty()) {
+                    h.push(resto, resto);
+                }
             } else {
                 System.out.println(piedra1);
             }

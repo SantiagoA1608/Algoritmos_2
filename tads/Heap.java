@@ -16,10 +16,11 @@ public class Heap<E, P extends Comparable<P>> implements PriorityQueue<E, P> {
   }
 
   public Heap(int size, boolean minHeap) {
+    heap = new Object[size];
     for (int i = 0; i < size; i++) {
       heap[i] = null;
     }
-    heapSize = size;
+    heapSize = 0;
     maxHeap = !minHeap;
   }
 
@@ -50,19 +51,19 @@ public class Heap<E, P extends Comparable<P>> implements PriorityQueue<E, P> {
                                 // casos de max y min heap
       Pair<E, P> rChild = (Pair<E, P>) heap[rightPos];
       Pair<E, P> lChild = (Pair<E, P>) heap[prioChildPos];
-      if (maxHeap && childIsGrater(lChild.snd, rChild.snd)) {
+      if (maxHeap && lChild.snd.compareTo(rChild.snd) < 0) {
         prioChildPos = rightPos;
-      } else if (!maxHeap && parentIsGreater(lChild.snd, rChild.snd)) {
+      } else if (!maxHeap && lChild.snd.compareTo(rChild.snd) > 0) {
         prioChildPos = rightPos;
       }
     }
     Pair<E, P> nodo = (Pair<E, P>) heap[pos];
     Pair<E, P> prioChild = (Pair<E, P>) heap[prioChildPos];
 
-    if (maxHeap && parentIsGreater(nodo.snd, prioChild.snd)) {
+    if (maxHeap && nodo.snd.compareTo(prioChild.snd) < 0) {
       swap(pos, prioChildPos);
       sink(prioChildPos);
-    } else if (!maxHeap && childIsGrater(nodo.snd, prioChild.snd)) {
+    } else if (!maxHeap && nodo.snd.compareTo(prioChild.snd) > 0) {
       swap(pos, prioChildPos);
       sink(prioChildPos);
     }
@@ -77,10 +78,16 @@ public class Heap<E, P extends Comparable<P>> implements PriorityQueue<E, P> {
     Pair<E, P> parent = (Pair<E, P>) heap[parentPos];
     Pair<E, P> node = (Pair<E, P>) heap[pos];
 
-    if (maxHeap && parentIsGreater(node.snd, parent.snd)) {
+    if (node == null) {
+      throw new RuntimeException("hijo no existe, pos:" + pos);
+    }
+    if (parent == null) {
+      throw new RuntimeException("padre no existe, pos: " + pos);
+    }
+    if (maxHeap && node.snd.compareTo(parent.snd) > 0) {
       swap(pos, parentPos);
       siftUp(parentPos);
-    } else if (!maxHeap && childIsGrater(node.snd, parent.snd)) {
+    } else if (!maxHeap && node.snd.compareTo(parent.snd) < 0) {
       swap(pos, parentPos);
       siftUp(parentPos);
     }
@@ -123,7 +130,7 @@ public class Heap<E, P extends Comparable<P>> implements PriorityQueue<E, P> {
   @Override
   public int size() {
     int i = 1;
-    while (this.heap[i] != null) {
+    while (heap[i] != null) {
       i++;
     }
     return i - 1;

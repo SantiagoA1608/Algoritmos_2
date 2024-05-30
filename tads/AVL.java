@@ -10,10 +10,29 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
     AVLNode(T data) {
       this.data = data;
     }
+
+    public T getData() {
+      return this.data;
+    }
+
   }
 
   private AVLNode<T> root = null;
   private int elements = 0;
+
+  public AVLNode<T> getNode() {
+    return root;
+  }
+
+  public AVLNode<T> goLeft() {
+    root = root.left;
+    return root;
+  }
+
+  public AVLNode<T> goRight() {
+    root = root.right;
+    return root;
+  }
 
   private int nodeHeight(AVLNode<T> node) {
     if (node == null) {
@@ -53,21 +72,26 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
     node.height = 1 + max(nodeHeight(node.left), nodeHeight(node.right));
 
     int bF = balanceFactor(node);
+    // desbalance derecha-*
     if (bF > 1) {
-      // desbalanceado a la izq-?
-      int bfLeft = balanceFactor(node.left);
-      if (bfLeft > 0) {
-        return rightRotation(node);
-      } else if (bfLeft < 0) {
-        return leftRightRotation(node);
+      // derecha-derecha
+      if (data.compareTo(node.right.data) > 0) {
+        return leftRotation(node);
+      }
+      // derecha-izquierda
+      else {
+        return rightLeftRotation(node);
       }
     }
-    if (bF < -1) {
-      int bfRight = balanceFactor(node.right);
-      if (bfRight > 0) {
-        return leftRotation(node);
-      } else if (bfRight < 0) {
-        return rightLeftRotation(node);
+    // desbalance izquierda-*
+    else if (bF < -1) {
+      // izquierda-izquierda
+      if (data.compareTo(node.left.data) < 0) {
+        return rightRotation(node);
+      }
+      // izquierda-derecha
+      else {
+        return leftRightRotation(node);
       }
     }
 
@@ -75,28 +99,30 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
   }
 
   private AVLNode<T> rightLeftRotation(AVLNode<T> node) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'rightLeftRotation'");
+    node.right = rightRotation(node.right);
+    return leftRotation(node);
   }
 
   private AVLNode<T> leftRightRotation(AVLNode<T> node) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'leftRightRotation'");
+    node.left = leftRotation(node.left);
+    return rightRotation(node);
   }
 
   private AVLNode<T> rightRotation(AVLNode<T> node) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'rightRotation'");
+
+    AVLNode<T> y = node.left;
+    AVLNode<T> yr = y.right;
+
+    y.right = node;
+    node.left = yr;
+
+    node.height = 1 + max(nodeHeight(node.left), nodeHeight(node.right));
+    y.height = 1 + max(nodeHeight(y.left), nodeHeight(y.right));
+
+    return y;
   }
 
   private AVLNode<T> leftRotation(AVLNode<T> node) {
-    /*
-     *        z          y
-     *       / \        / \
-     *     a     y =>  z   x
-     *    / \         / \
-     *   b   x       a   b
-     */
 
     AVLNode<T> z = node;
     AVLNode<T> y = node.right;
@@ -112,8 +138,7 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
 
   @Override
   public void insert(T data) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'insert'");
+    root = insertNode(root, data);
   }
 
   @Override
@@ -124,8 +149,18 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
 
   @Override
   public boolean contains(T data) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'contains'");
+    AVLNode<T> aux = root;
+    while (aux != null) {
+      if (data.equals(aux.data)) {
+        return true;
+      }
+      if (data.compareTo(aux.data) > 0) {
+        aux = aux.right;
+      } else {
+        aux = aux.left;
+      }
+    }
+    return false;
   }
 
   @Override
