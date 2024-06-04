@@ -17,7 +17,7 @@ public class Ejercicio3 {
         }
         int k = s.nextInt();// el maldito numero de la suma
         int cant = 0;
-        for (int i = 0; i < a.length; i++) {
+        for (int i = 1; i < a.length; i++) {
             int resto = abs(a[i] - k);
             if (b.contains(resto)) {
                 cant++;

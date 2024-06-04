@@ -11,28 +11,10 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
       this.data = data;
     }
 
-    public T getData() {
-      return this.data;
-    }
-
   }
 
   private AVLNode<T> root = null;
   private int elements = 0;
-
-  public AVLNode<T> getNode() {
-    return root;
-  }
-
-  public AVLNode<T> goLeft() {
-    root = root.left;
-    return root;
-  }
-
-  public AVLNode<T> goRight() {
-    root = root.right;
-    return root;
-  }
 
   private int nodeHeight(AVLNode<T> node) {
     if (node == null) {
@@ -72,7 +54,7 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
     node.height = 1 + max(nodeHeight(node.left), nodeHeight(node.right));
 
     int bF = balanceFactor(node);
-    // desbalance derecha-*
+    // desbalance der-?
     if (bF > 1) {
       // derecha-derecha
       if (data.compareTo(node.right.data) > 0) {
@@ -83,7 +65,7 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
         return rightLeftRotation(node);
       }
     }
-    // desbalance izquierda-*
+    // desbalance izq-?
     else if (bF < -1) {
       // izquierda-izquierda
       if (data.compareTo(node.left.data) < 0) {
