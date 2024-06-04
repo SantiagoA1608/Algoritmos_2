@@ -3,7 +3,7 @@ import java.util.*;
 import functions.HashFunc;
 import functions.IntHashFunc;
 
-public class Ejercicio1 {
+public class Ejercicio1 { // Solucionar toString
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
         String linea = s.nextLine();

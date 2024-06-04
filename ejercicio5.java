@@ -1,7 +1,7 @@
 import java.util.Scanner;
 import tads.*;
 
-public class ejercicio5 {
+public class Ejercicio5 {
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
         LinkedList<Integer> vImportantes = new LinkedList<Integer>();
