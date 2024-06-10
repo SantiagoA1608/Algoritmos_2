@@ -3,40 +3,36 @@ import tads.*;
 
 public class Ejercicio4 {
 
-    public static void main(String args[]) {
+    public static void main(String args[]) { // solucionar iterator
         Scanner s = new Scanner(System.in);
-        int vertices = s.nextInt();
-        ListGraph g = new ListGraph(vertices);
-        boolean[] llega = new boolean[vertices + 1];// O(V)
-        llega[1] = true;
+        int cantV = s.nextInt();
         int cantA = s.nextInt();
-        PriorityQueue<Integer, Integer> cA = new Heap<Integer, Integer>(vertices, true);
-        int[] a = new int[2];
         s.nextLine();
-        for (int i = 0; i < cantA; i++) {// O(A)
-            String[] Sa = s.nextLine().split(" ");
-            a[0] = Integer.parseInt(Sa[0]);
-            a[1] = Integer.parseInt(Sa[1]);
-            g.insertArista(a[0], a[1], 1);// inserto todas las aristas al grafo
-
+        ListGraph g = new ListGraph(cantV);
+        for (int i = 0; i < cantA; i++) {// cargo las aristas al grafo
+            String[] aux = s.nextLine().split(" ");
+            int o = Integer.parseInt(aux[0]);
+            int d = Integer.parseInt(aux[1]);
+            g.insertArista(o, d, 1);
         }
-        LinkedList<Arista> aList = new LinkedList<>();
-        aList = g.aristas(1);
-        for (int i = 0; i < aList.size() - 1; i++) {
-            cA.push(aList.get(i).getD(), 1);// inserto arista sin importar la prioridad
+        PriorityQueue<Integer, Integer> cola = new Heap<>(cantA, true);// creo la cola prioridad para bsf
+        boolean[] llega = new boolean[cantV + 1];
+        llega[1] = true;// marco punto de partida en true
+        LinkedList<Arista> ari1 = g.aristas(1);
+        for (Arista a : ari1.elem()) {// cargo los vertices vecinos de 1
+            cola.push(a.getD(), 1); // agrego el vertice de destino a la cola
         }
-        while (!cA.isEmpty()) {// veo que llegue
-            int v = cA.pop();
-            if (llega[v] != true) {
-                llega[v] = true;// marco que llegue
-                aList = g.aristas(v);
-                for (int i = 0; i < aList.size() - 1; i++) {
-                    cA.push(aList.get(i).getD(), 1);// inserto vertices sin importar la prioridad
+        while (!cola.isEmpty()) {
+            int v = cola.pop();
+            if (llega[v] == false) {// si ya fue visitado no vuelvo a entrar
+                llega[v] = true;
+                for (Arista ari : g.ari(v)) {
+                    cola.push(ari.getD(), 1);
                 }
             }
         }
-        int destinos = s.nextInt();
-        for (int i = 1; i < destinos + 1; i++) {
+        int cantD = s.nextInt();
+        for (int i = 1; i < cantD + 1; i++) {
             int v = s.nextInt();
             if (llega[v]) {
                 System.out.println(v + " si");

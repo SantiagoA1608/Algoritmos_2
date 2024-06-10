@@ -2,8 +2,8 @@ import tads.*;
 import java.util.Scanner;
 
 public class Ejercicio7 {
-    public static void main(String[] args) {
-
+    public static void main(String[] args) { // TERMINADO
+        boolean salida = true;
         Scanner s = new Scanner(System.in);
         int potencia = s.nextInt();
         int cantVirus = s.nextInt();
@@ -12,10 +12,15 @@ public class Ejercicio7 {
             int v = s.nextInt();
             cp.push(v, v);
         }
-        while (potencia > 0 && !cp.isEmpty()) {
-            potencia = potencia - cp.pop();
+        while (!cp.isEmpty() && salida) {
+            int virus = cp.pop();
+            if (potencia >= virus) {
+                potencia += virus;
+            } else {
+                salida = false;
+            }
         }
-        if (potencia < 0) {
+        if (salida == false) {
             System.out.println("false");
         } else {
             System.out.println("true");

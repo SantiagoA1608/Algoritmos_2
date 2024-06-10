@@ -3,10 +3,10 @@ package tads;
 import java.util.Iterator;
 
 public class LinkedList<T> implements List<T> {
-    private int cantNodos;
-    private ListNode root;
+    int cantNodos;
+    ListNode root;
 
-    private class ListNode {
+    class ListNode {
         T elem;
         ListNode next;
 
@@ -83,7 +83,7 @@ public class LinkedList<T> implements List<T> {
     }
 
     @Override
-    public Iterable<T> data() {
+    public Iterable<T> elem() {
         return new Iterable<T>() {
 
             @Override

@@ -10,6 +10,7 @@ public class ListGraph {
       for (int i = 1; i < size + 1; i++) {
          g[i] = new LinkedList<Arista>();
       }
+      g[0] = null;
       vertices = g;
    }
 
@@ -20,8 +21,8 @@ public class ListGraph {
 
    public LinkedList<Arista> aristas(int V) {
       LinkedList<Arista> ret = new LinkedList<Arista>();
-      for (int i = 0; i < vertices[V].size(); i++) {
-         ret.add(vertices[V].get(i));
+      for (Arista a : ari(V)) {
+         ret.add(a);
       }
       return ret;
    }
@@ -35,4 +36,9 @@ public class ListGraph {
       }
       return ret;
    }
+
+   public Iterable<Arista> ari(int v) {
+      return ((LinkedList<Arista>) (vertices[v])).elem();
+   }
+
 }

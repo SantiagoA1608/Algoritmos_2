@@ -9,5 +9,7 @@ public interface List<T> {
 
     public boolean exists(T elem);
 
+    public Iterable<T> elem();
+
     public LinkedList<T> merge(LinkedList<T> lista);
 }
