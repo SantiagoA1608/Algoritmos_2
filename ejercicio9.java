@@ -1,3 +1,3 @@
-public class ejercicio9 {
-    
+public class Ejercicio9 {
+
 }

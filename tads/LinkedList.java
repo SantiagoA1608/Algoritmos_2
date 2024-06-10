@@ -1,5 +1,7 @@
 package tads;
 
+import java.util.Iterator;
+
 public class LinkedList<T> implements List<T> {
     private int cantNodos;
     private ListNode root;
@@ -8,6 +10,10 @@ public class LinkedList<T> implements List<T> {
         T elem;
         ListNode next;
 
+        public ListNode(T d) {
+            elem = d;
+            next = null;
+        }
     }
 
     public LinkedList() {
@@ -21,7 +27,7 @@ public class LinkedList<T> implements List<T> {
 
     @Override
     public void add(T elem) {
-        ListNode newNode = new ListNode();
+        ListNode newNode = new ListNode(elem);
         cantNodos++;
         if (root == null) {
             newNode.elem = elem;
@@ -73,6 +79,47 @@ public class LinkedList<T> implements List<T> {
             }
         }
         return false;
+
+    }
+
+    @Override
+    public Iterable<T> data() {
+        return new Iterable<T>() {
+
+            @Override
+            public Iterator<T> iterator() {
+                return new LinkedListIterator();
+            }
+
+        };
+    }
+
+    class LinkedListIterator implements Iterator<T> {
+
+        private ListNode head;
+        int nodesLeft;
+
+        public LinkedListIterator() {
+            this.head = head;
+            this.nodesLeft = cantNodos;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return nodesLeft > 0;
+        }
+
+        @Override
+        public T next() {
+            while (head != null) {
+                T current = head.elem;
+                head = head.next;
+
+                nodesLeft--;
+                return current;
+            }
+            return null;
+        }
 
     }
 }

@@ -10,22 +10,29 @@ public class Ejercicio4 {
         boolean[] llega = new boolean[vertices + 1];// O(V)
         llega[1] = true;
         int cantA = s.nextInt();
-        PriorityQueue<Arista, Integer> cA = new Heap<Arista, Integer>(cantA, true);
+        PriorityQueue<Integer, Integer> cA = new Heap<Integer, Integer>(vertices, true);
         int[] a = new int[2];
         s.nextLine();
         for (int i = 0; i < cantA; i++) {// O(A)
             String[] Sa = s.nextLine().split(" ");
             a[0] = Integer.parseInt(Sa[0]);
             a[1] = Integer.parseInt(Sa[1]);
-            Arista ari = new Arista(a[0], a[1], 1);
-            cA.push(ari, a[0]);
+            g.insertArista(a[0], a[1], 1);// inserto todas las aristas al grafo
+
+        }
+        LinkedList<Arista> aList = new LinkedList<>();
+        aList = g.aristas(1);
+        for (int i = 0; i < aList.size() - 1; i++) {
+            cA.push(aList.get(i).getD(), 1);// inserto arista sin importar la prioridad
         }
         while (!cA.isEmpty()) {// veo que llegue
-            Arista edge = cA.pop();
-            int o = edge.getO();
-            int d = edge.getD();
-            if (llega[o] == true) {
-                llega[d] = true;
+            int v = cA.pop();
+            if (llega[v] != true) {
+                llega[v] = true;// marco que llegue
+                aList = g.aristas(v);
+                for (int i = 0; i < aList.size() - 1; i++) {
+                    cA.push(aList.get(i).getD(), 1);// inserto vertices sin importar la prioridad
+                }
             }
         }
         int destinos = s.nextInt();

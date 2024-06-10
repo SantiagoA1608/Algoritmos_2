@@ -8,7 +8,7 @@ public class ListGraph {
       cantVertices = size;
       LinkedList<Arista>[] g = new LinkedList[size + 1];
       for (int i = 1; i < size + 1; i++) {
-         g[i] = null;
+         g[i] = new LinkedList<Arista>();
       }
       vertices = g;
    }

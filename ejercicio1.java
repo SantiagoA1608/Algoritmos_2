@@ -15,23 +15,24 @@ public class Ejercicio1 { // Solucionar toString
             String[] arr = cadena.split(" ");
             String estado = arr[0];
             int key = Integer.parseInt(arr[1]);
-            if (estado == "A") {
-                ArrayList<String> pedidio = new ArrayList<>();
+            if (estado.equals("A")) {
                 int aux = 2;
-                while ((arr.length - 1) > aux) {
-                    h.set(key, arr[aux]);
+                String value = "";
+                while ((arr.length) > aux) {
+
+                    value = value + arr[aux] + " ";
                     aux++;
                 }
+                h.set(key, value);// carga el pedido cuando este armado el string
             }
-            if (estado == "Q") {
-                if (h.get(key) == null) {
+            if (estado.equals("Q")) {
+                if (!h.has(key)) {
                     System.out.println("Pedido no encontrado");
                 } else {
                     System.out.println(h.get(key));
                 }
             }
-            if (estado == "E") {
-                h.delete(key);
+            if (estado.equals("E")) {
                 h.set(key, "Entregado");
             }
 

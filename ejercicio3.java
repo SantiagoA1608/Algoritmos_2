@@ -2,7 +2,7 @@ import tads.*;
 import java.util.Scanner;
 
 public class Ejercicio3 {
-    public static void main(String args[]) { // Ver Arreglar insertar
+    public static void main(String args[]) { // Arreglar insertar
         Scanner s = new Scanner(System.in);
         int largoA = s.nextInt();
         int[] a = new int[largoA + 1];
