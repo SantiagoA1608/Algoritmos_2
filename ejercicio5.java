@@ -4,22 +4,18 @@ import tads.*;
 public class Ejercicio5 {
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
-        LinkedList<Integer> vImportantes = new LinkedList<Integer>();
-        String[] sv = s.nextLine().split(" ");
-        int[] v = new int[Integer.parseInt(sv[0]) + 1]; // O(V)
-        for (int i = 0; i < Integer.parseInt(sv[1]); i++) { // recorro la cantidad de lineas y todas las artistas O(E)
-            String[] sa = s.nextLine().split(" ");
+        String[] aux = s.nextLine().split(" ");
+        ListGraph g = new ListGraph(Integer.parseInt(aux[0]));
+        int[] importante = new int[Integer.parseInt(aux[0])];
+        for (int i = 0; i < Integer.parseInt(aux[1]); i++) {// recorro las lineas y cargo todas las aristas al grafo
+            String[] aux2 = s.nextLine().split(" ");
             int j = 0;
-            while (Integer.parseInt(sa[j]) != 0) {// recorro la linea hasta encontrar el 0
-                int vertice = Integer.parseInt(sa[j]);
-                if (v[vertice] != 1) { // chequeo si lo visite antes
-                    v[vertice]++;// sumo uno al vertice para ver si es parada importante
-                } else {
-                    vImportantes.add(v[vertice]);
-                } // Lo agrego a la lista de los importantes
+            while (Integer.parseInt(aux2[j + 1]) != 0) {// si el siguiente es 0
+                g.insertArista(Integer.parseInt(aux2[j]), Integer.parseInt(aux2[j + 1]), 1);
+
                 j++;
             }
-
         }
+
     }
 }

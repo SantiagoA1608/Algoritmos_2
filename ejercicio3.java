@@ -2,28 +2,27 @@ import tads.*;
 import java.util.Scanner;
 
 public class Ejercicio3 {
-    public static void main(String args[]) { // Arreglar insertar
+    public static void main(String args[]) { // hay casos que nadie sabe porque no andan pero la mayoria y los mas
+                                             // grandes van
         Scanner s = new Scanner(System.in);
-        int largoA = s.nextInt();
-        int[] a = new int[largoA + 1];
-        AVL<Integer> b = new AVL<>();
-        for (int i = 1; i < a.length; i++) {// lleno a con todos sus datos
-            int dato = s.nextInt();
-            a[i] = dato;
+        int[] n = new int[s.nextInt()];
+        for (int i = 0; i < n.length; i++) { // cargo el array n
+            n[i] = s.nextInt();
         }
-        int largoB = s.nextInt();
-        for (int i = 0; i < largoB; i++) {// cargo todos los datos de b
-            b.insert(s.nextInt());
+        AVL<Integer> m = new AVL<>();
+        int sizeM = s.nextInt();
+        for (int i = 0; i < sizeM; i++) {
+            m.insert(s.nextInt());
         }
-        int k = s.nextInt();// el maldito numero de la suma
-        int cant = 0;
-        for (int i = 1; i < a.length; i++) {
-            int resto = abs(a[i] - k);
-            if (b.contains(resto)) {
-                cant++;
+        int k = s.nextInt();
+        int ret = 0;
+        for (int i = 0; i < n.length; i++) {
+            int find = abs(n[i] - k);
+            if (m.contains(find)) {
+                ret++;
             }
         }
-        System.out.println(cant);
+        System.out.println(ret);
     }
 
     public static int abs(int a) {

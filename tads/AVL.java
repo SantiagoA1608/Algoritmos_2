@@ -1,60 +1,82 @@
 package tads;
 
 public class AVL<T extends Comparable<T>> implements BST<T> {
-  class AVLNode<T> {
-    T data;
-    AVLNode<T> left = null;
-    AVLNode<T> right = null;
+
+  class Node {
+    T data = null;
+    Node left = null;
+    Node right = null;
     int height = 1;
-
-    AVLNode(T data) {
-      this.data = data;
-    }
-
   }
 
-  private AVLNode<T> root = null;
+  private Node root = null;
   private int elements = 0;
 
-  private int nodeHeight(AVLNode<T> node) {
-    if (node == null) {
+  @Override
+  public boolean contains(T data) {
+    Node aux = root;
+    while (aux != null) {
+      if (data.equals(aux.data))
+        return true;
+
+      if (data.compareTo(aux.data) > 0) {
+        aux = aux.right;
+      } else
+        aux = aux.left;
+    }
+    return false;
+  }
+
+  public boolean isEmpty() {
+    return elements == 0;
+  }
+
+  @Override
+  public void insert(T data) {
+    root = insert(root, data);
+  }
+
+  @Override
+  public void remove(T data) {
+
+  }
+
+  @Override
+  public int height() {
+    return height(root);
+  }
+
+  @Override
+  public int size() {
+    return elements;
+  }
+
+  private int height(Node n) {
+    if (n == null)
       return 0;
-    } else {
-      return node.height;
-    }
+    else
+      return n.height;
   }
 
-  private int balanceFactor(AVLNode<T> node) {
-    return nodeHeight(node.left) - nodeHeight(node.right);
-  }
-
-  private int max(int a, int b) {
-    if (a > b) {
-      return a;
-    }
-    return b;
-  }
-
-  private AVLNode<T> insertNode(AVLNode<T> node, T data) {
+  private Node insert(Node node, T data) {
     if (node == null) {
-      this.elements++;
-      return new AVLNode<T>(data);
+      Node newNode = new Node();
+      newNode.data = data;
+      elements++;
+      return newNode;
     }
-    // else
-    if (node.data == data) {
+    if (data.equals(node.data))
       return node;
-    }
-    // else
     if (data.compareTo(node.data) > 0) {
-      node.right = insertNode(node.right, data);
-    } else {
-      node.left = insertNode(node.left, data);
-    }
+      node.right = insert(node.right, data);
+    } else
+      node.left = insert(node.left, data);
 
-    node.height = 1 + max(nodeHeight(node.left), nodeHeight(node.right));
+    node.height = 1 + max(height(node.left), height(node.right));
 
     int bF = balanceFactor(node);
-    // desbalance der-?
+
+    // desbalance derecha-*
     if (bF > 1) {
       // derecha-derecha
       if (data.compareTo(node.right.data) > 0) {
@@ -62,10 +84,11 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
       }
       // derecha-izquierda
       else {
-        return rightLeftRotation(node);
+        node.right = rightRotation(node.right);
+        return leftRotation(node);
       }
     }
-    // desbalance izq-?
+    // desbalance izquierda-*
     else if (bF < -1) {
       // izquierda-izquierda
       if (data.compareTo(node.left.data) < 0) {
@@ -73,86 +96,49 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
       }
       // izquierda-derecha
       else {
-        return leftRightRotation(node);
+        node.left = leftRotation(node.left);
+        return rightRotation(node);
       }
     }
-
     return node;
   }
 
-  private AVLNode<T> rightLeftRotation(AVLNode<T> node) {
-    node.right = rightRotation(node.right);
-    return leftRotation(node);
+  private int max(int a, int b) {
+    if (a > b)
+      return a;
+    else
+      return b;
   }
 
-  private AVLNode<T> leftRightRotation(AVLNode<T> node) {
-    node.left = leftRotation(node.left);
-    return rightRotation(node);
+  private int balanceFactor(Node n) {
+    return height(n.right) - height(n.left);
   }
 
-  private AVLNode<T> rightRotation(AVLNode<T> node) {
+  private Node rightRotation(Node z) {
 
-    AVLNode<T> y = node.left;
-    AVLNode<T> yr = y.right;
+    Node y = z.left;
+    Node yr = y.right;
 
-    y.right = node;
-    node.left = yr;
+    y.right = z;
+    z.left = yr;
 
-    node.height = 1 + max(nodeHeight(node.left), nodeHeight(node.right));
-    y.height = 1 + max(nodeHeight(y.left), nodeHeight(y.right));
+    z.height = 1 + max(height(z.left), height(z.right));
+    y.height = 1 + max(height(y.left), height(y.right));
 
     return y;
   }
 
-  private AVLNode<T> leftRotation(AVLNode<T> node) {
+  private Node leftRotation(Node z) {
+    Node y = z.right;
+    Node yl = y.left;
 
-    AVLNode<T> z = node;
-    AVLNode<T> y = node.right;
-
-    z.right = y.left;
     y.left = z;
+    z.right = yl;
 
-    z.height = 1 + max(nodeHeight(z.left), nodeHeight(z.right));
-    y.height = 1 + max(nodeHeight(y.left), nodeHeight(y.right));
+    z.height = 1 + max(height(z.left), height(z.right));
+    y.height = 1 + max(height(y.left), height(y.right));
 
     return y;
-  }
-
-  @Override
-  public void insert(T data) {
-    root = insertNode(root, data);
-  }
-
-  @Override
-  public void remove(T data) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'remove'");
-  }
-
-  @Override
-  public boolean contains(T data) {
-    AVLNode<T> aux = root;
-    while (aux != null) {
-      if (data.equals(aux.data)) {
-        return true;
-      }
-      if (data.compareTo(aux.data) > 0) {
-        aux = aux.right;
-      } else {
-        aux = aux.left;
-      }
-    }
-    return false;
-  }
-
-  @Override
-  public int height() {
-    return this.nodeHeight(this.root);
-  }
-
-  @Override
-  public int size() {
-    return this.elements;
   }
 
 }
