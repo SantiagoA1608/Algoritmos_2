@@ -38,7 +38,7 @@ public class ListGraph {
    }
 
    public Iterable<Arista> ari(int v) {
-      return ((LinkedList<Arista>) (vertices[v])).elem();
+      return ((LinkedList<Arista>) (vertices[v]));
    }
 
 }

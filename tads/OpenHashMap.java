@@ -1,6 +1,5 @@
 package tads;
 
-import java.util.ArrayList;
 import java.util.Iterator;
 import functions.HashFunc;
 
@@ -26,14 +25,16 @@ public class OpenHashMap<K, V> implements Map<K, V> {
     int h = this.hashFunc.hash(key);
     int pos = abs(h) % arr.length;
     boolean ret = false;
-    ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
+    LinkedList<Pair<K, V>> list = (LinkedList<Pair<K, V>>) arr[pos];
     if (list == null) {
       return false;
 
     } else {
 
-      if (list.contains(key)) {
-        ret = true;
+      for (Pair<K, V> p : list) {
+        if (p.fst.equals(key)) {
+          ret = true;
+        }
       }
     }
     return ret;
@@ -44,13 +45,13 @@ public class OpenHashMap<K, V> implements Map<K, V> {
     int h = this.hashFunc.hash(key);
     int pos = abs(h) % arr.length;
     Pair<K, V> ret = new Pair<>();
-    ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
+    LinkedList<Pair<K, V>> list = (LinkedList<Pair<K, V>>) arr[pos];
     if (list == null) {
       return null;
     } else {
-      for (int i = 0; i < list.size(); i++) {
-        if (list.get(i).fst == key) {
-          ret = list.get(i);
+      for (Pair<K, V> p : list) {
+        if (p.fst.equals(key)) {
+          ret = p;
         }
       }
     }
@@ -62,15 +63,15 @@ public class OpenHashMap<K, V> implements Map<K, V> {
     int h = this.hashFunc.hash(key);
     int pos = abs(h) % arr.length;
 
-    ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
+    LinkedList<Pair<K, V>> list = (LinkedList<Pair<K, V>>) arr[pos];
     if (list == null) {
-      list = new ArrayList<>();
+      list = new LinkedList<>();
       list.add(new Pair<>(key, value));
       arr[pos] = list;
       elems++;
     } else {
       Pair<K, V> p = new Pair<>(key, value);
-      if (list.contains(p)) {
+      if (list.exists(p)) {
         list.remove(p);
         elems--;
       }
@@ -90,17 +91,17 @@ public class OpenHashMap<K, V> implements Map<K, V> {
     elems--;
     int h = this.hashFunc.hash(key);
     int pos = abs(h) % arr.length;
-    ArrayList<Pair<K, V>> list = (ArrayList<Pair<K, V>>) arr[pos];
-    list = new ArrayList<>();
+    LinkedList<Pair<K, V>> list = (LinkedList<Pair<K, V>>) arr[pos];
+    list = new LinkedList<>();
     arr[pos] = list;
     elems = 0;
   }
 
   @Override
   public Iterator<Pair<K, V>> iterator() {
-    ArrayList<Pair<K, V>> itList = new ArrayList<>();
+    LinkedList<Pair<K, V>> itList = new LinkedList<>();
     for (int i = 0; i < arr.length; i++) {
-      ArrayList<Pair<K, V>> l = (ArrayList<Pair<K, V>>) arr[i];
+      LinkedList<Pair<K, V>> l = (LinkedList<Pair<K, V>>) arr[i];
       if (l != null) {
         Iterator<Pair<K, V>> it = l.iterator();
         while (it.hasNext()) {

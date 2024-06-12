@@ -14,13 +14,15 @@ public class Ejercicio5 {
             int j = 0;
             while (Integer.parseInt(aux2[j + 1]) != 0) {// si el siguiente es 0
                 g.insertArista(Integer.parseInt(aux2[j]), Integer.parseInt(aux2[j + 1]), 1);
+                g.insertArista(Integer.parseInt(aux2[j + 1]), Integer.parseInt(aux2[j]), 1);
                 importante[Integer.parseInt(aux2[j])]++;
-                j++;
+
                 cantA++;
                 if (importante[Integer.parseInt(aux2[j])] > 1) {// si llegue a el mas de una vez lo agrego a la cola de
                                                                 // importantes
                     colaImportantes.push(Integer.parseInt(aux2[j]), 1);
                 }
+                j++;
             }
             importante[Integer.parseInt(aux2[j])]++;// sumo el pen ultimo ya que cuando sea 0 no va a entrar al while
             if (importante[Integer.parseInt(aux2[j])] > 1) {// me fijo si el ultimo es importante
@@ -30,8 +32,10 @@ public class Ejercicio5 {
         PriorityQueue<Integer, Integer> cp = new Heap<>(cantA, false);
         int costoMin = Integer.MAX_VALUE;
         int vLadron = 0;
-        while (!colaImportantes.isEmpty()) {// O(C(V+A))
+        while (!colaImportantes.isEmpty()) {// O(C(3V+A))
             boolean[] visitados = new boolean[Integer.parseInt(aux[0]) + 1];
+            int[] costos = initCostos(Integer.parseInt(aux[0] + 1));
+
             int costoActual = 0;
             int v = colaImportantes.pop();
             visitados[v] = true;
@@ -39,18 +43,41 @@ public class Ejercicio5 {
                 cp.push(a.getD(), 1);// cargo las aristas del vertice importante
 
             }
-            while (!cp.isEmpty()) {
+            while (!cp.isEmpty()) {// Empiezo a recorrer las aristas de la cola
                 int vActual = cp.pop();
                 if (visitados[vActual] == false) {
                     visitados[vActual] = true;
                     costoActual++;
+                    if (costos[vActual] > costoActual) {
+                        costos[vActual] = costoActual;
+                    }
+                    for (Arista b : g.ari(vActual)) {// cargo las aristas recorridas del vertice anteriror
+                        cp.push(b.getD(), 1);
+                    }
                 }
             }
-            if (costoActual < costoMin) {// si el acutal es menor al minimo cambio el minimo y guardo el vertice
-                costoMin = costoActual;
+            int costoTotal = totalCost(costos);
+            if (costoTotal < costoMin) {// si el acutal es menor al minimo cambio el minimo y guardo el vertice
+                costoMin = costoTotal;
                 vLadron = v;
             }
         }
-        System.out.println("El ladron se encuentra en: " + vLadron);
+        System.out.println("El fugitivo está en: " + vLadron);
+    }
+
+    public static int[] initCostos(int largo) {
+        int[] ret = new int[largo];
+        for (int i = 0; i < ret.length; i++) {
+            ret[i] = Integer.MAX_VALUE;
+        }
+        return ret;
+    }
+
+    public static int totalCost(int[] costos) {
+        int ret = 0;
+        for (int i = 0; i < costos.length; i++) {
+            ret += costos[i];
+        }
+        return ret;
     }
 }

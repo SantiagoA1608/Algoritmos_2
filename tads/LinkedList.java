@@ -44,6 +44,23 @@ public class LinkedList<T> implements List<T> {
         }
     }
 
+    public void remove(T data) {
+        if (root == null) {
+            return;
+        }
+        if (root.equals(data)) {
+            root = null;
+        }
+        ListNode aux = root;
+        while (!aux.next.equals(data)) {
+            aux = aux.next;
+        }
+        if (aux.next == null) {
+            return;
+        }
+        aux.next = aux.next.next;
+    }
+
     @Override
     public LinkedList<T> merge(LinkedList<T> b) {
         LinkedList<T> a = this;
@@ -82,44 +99,35 @@ public class LinkedList<T> implements List<T> {
 
     }
 
-    @Override
-    public Iterable<T> elem() {
-        return new Iterable<T>() {
-
-            @Override
-            public Iterator<T> iterator() {
-                return new LinkedListIterator();
-            }
-
-        };
-    }
-
     class LinkedListIterator implements Iterator<T> {
 
         private ListNode head;
-        int nodesLeft;
 
-        public LinkedListIterator() {
+        public LinkedListIterator(ListNode head) {
             this.head = head;
-            this.nodesLeft = cantNodos;
         }
 
         @Override
         public boolean hasNext() {
-            return nodesLeft > 0;
+            return head != null;
         }
 
         @Override
         public T next() {
-            while (head != null) {
-                T current = head.elem;
-                head = head.next;
-
-                nodesLeft--;
-                return current;
+            if (head == null) {
+                throw new RuntimeException("la cague");
             }
-            return null;
+            T current = head.elem;
+            head = head.next;
+
+            return current;
+
         }
 
+    }
+
+    @Override
+    public Iterator<T> iterator() {
+        return new LinkedListIterator(root);
     }
 }

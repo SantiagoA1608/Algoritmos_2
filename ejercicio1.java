@@ -3,7 +3,7 @@ import java.util.*;
 import functions.HashFunc;
 import functions.IntHashFunc;
 
-public class Ejercicio1 { // Solucionar get con numeros altos
+public class Ejercicio1 { // Terminado
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
         String linea = s.nextLine();
@@ -20,7 +20,10 @@ public class Ejercicio1 { // Solucionar get con numeros altos
                 String value = "";
                 while ((arr.length) > aux) {
 
-                    value = value + arr[aux] + " ";
+                    value = value + arr[aux];
+                    if (aux < arr.length - 1) {
+                        value += " ";
+                    }
                     aux++;
                 }
                 h.set(key, value);// carga el pedido cuando este armado el string
@@ -33,6 +36,7 @@ public class Ejercicio1 { // Solucionar get con numeros altos
                 }
             }
             if (estado.equals("E")) {
+                h.delete(key);
                 h.set(key, "Entregado");
             }
 
