@@ -5,6 +5,7 @@ import java.util.Iterator;
 public class LinkedList<T> implements List<T> {
     int cantNodos;
     ListNode root;
+    ListNode end;
 
     class ListNode {
         T elem;
@@ -19,6 +20,7 @@ public class LinkedList<T> implements List<T> {
     public LinkedList() {
         cantNodos = 0;
         root = null;
+        end = null;
     }
 
     public int size() {
@@ -34,14 +36,29 @@ public class LinkedList<T> implements List<T> {
         }
         newNode.next = root;
         root = newNode;
+        if (cantNodos == 2) {
+
+        }
+    }
+
+    public void addEnd(T elem) {
+        ListNode newNode = new ListNode(elem);
+        cantNodos++;
+
+        if (root == null) {
+            newNode.next = null;
+            end = newNode;
+            root = newNode;
+        } else {
+            end.next = newNode;
+            newNode.next = null;
+            end = end.next;
+        }
+
     }
 
     @Override
     public void delete(int pos) {
-        ListNode posi = this.root;
-        for (int i = 0; i < pos; i++) {
-
-        }
     }
 
     public void remove(T data) {

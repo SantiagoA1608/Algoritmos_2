@@ -17,14 +17,20 @@ public class Ejercicio10 {
 
     }
 
-    public static boolean caballoBT(boolean[][] origen, boolean[][] destino, boolean[][] solCandidata){
-        if(esSolucion(origen, destino)){
+    public static boolean caballoBT(boolean[][] origen, boolean[][] destino, boolean[][] solCandidata) {
+        if (esSolucion(origen, destino)) {
             return true;
         }
-        int[][] movs = {{-1,-2},{1,-2},{-1,2},{1,2},{-2,-1},{2,-1},{-2,1},{2,1}};
-        for(int[] mov : movs){
-            if(esMovimientoValido(mov) && todaviaNoPase(mov, solCandidata)){
-                agregarASol(mov, sol)
+        boolean[][] sol = solCandidata;
+        int[][] movs = { { -1, -2 }, { 1, -2 }, { -1, 2 }, { 1, 2 }, { -2, -1 }, { 2, -1 }, { -2, 1 }, { 2, 1 } };
+        for (int[] mov : movs) {
+            if (esMovimientoValido(mov) && todaviaNoPase(mov, solCandidata)) {
+                agregarASol(mov, sol);
+                sol = caballoBT(sol, destino, sol);
+                quitarDeSolCandidata(mov, solCandidata);
+                if (esSolucion(sol)) {
+                    return sol;
+                }
             }
         }
         return false;

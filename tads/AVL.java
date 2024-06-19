@@ -12,21 +12,6 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
   private Node root = null;
   private int elements = 0;
 
-  @Override
-  public boolean contains(T data) {
-    Node aux = root;
-    while (aux != null) {
-      if (data.equals(aux.data))
-        return true;
-
-      if (data.compareTo(aux.data) > 0) {
-        aux = aux.right;
-      } else
-        aux = aux.left;
-    }
-    return false;
-  }
-
   public boolean isEmpty() {
     return elements == 0;
   }
@@ -112,6 +97,21 @@ public class AVL<T extends Comparable<T>> implements BST<T> {
 
   private int balanceFactor(Node n) {
     return height(n.right) - height(n.left);
+  }
+
+  @Override
+  public boolean contains(T data) {
+    Node aux = root;
+    while (aux != null) {
+      if (data.equals(aux.data))
+        return true;
+
+      if (data.compareTo(aux.data) > 0) {
+        aux = aux.right;
+      } else
+        aux = aux.left;
+    }
+    return false;
   }
 
   private Node rightRotation(Node z) {

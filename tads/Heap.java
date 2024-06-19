@@ -63,7 +63,7 @@ public class Heap<E, P extends Comparable<P>> implements PriorityQueue<E, P> {
     if (maxHeap && nodo.snd.compareTo(prioChild.snd) < 0) {
       swap(pos, prioChildPos);
       sink(prioChildPos);
-    } else if (!maxHeap && nodo.snd.compareTo(prioChild.snd) > 0) {
+    } else if (!maxHeap && nodo.snd.compareTo(prioChild.snd) > 0) { // opuesto al maxHeap
       swap(pos, prioChildPos);
       sink(prioChildPos);
     }
@@ -99,14 +99,6 @@ public class Heap<E, P extends Comparable<P>> implements PriorityQueue<E, P> {
     heap[b] = aux;
   }
 
-  private boolean parentIsGreater(P child, P parent) {
-    return parent.compareTo(child) > 0;
-  }
-
-  private boolean childIsGrater(P child, P parent) {
-    return parent.compareTo(child) < 0;
-  }
-
   @Override
   public E pop() {
     E dato = top();
@@ -129,11 +121,7 @@ public class Heap<E, P extends Comparable<P>> implements PriorityQueue<E, P> {
 
   @Override
   public int size() {
-    int i = 1;
-    while (heap[i] != null) {
-      i++;
-    }
-    return i - 1;
+    return heapSize;
   }
 
 }

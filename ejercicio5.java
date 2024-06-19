@@ -2,7 +2,7 @@ import java.util.Scanner;
 import tads.*;
 
 public class Ejercicio5 {
-    public static void main(String[] args) {
+    public static void main(String[] args) {// TERMINADO (ultimos casos bordes)
         Scanner s = new Scanner(System.in);
         String[] aux = s.nextLine().split(" ");
         ListGraph g = new ListGraph(Integer.parseInt(aux[0]));
@@ -57,7 +57,10 @@ public class Ejercicio5 {
                 }
             }
             int costoTotal = totalCost(costos);
-            if (costoTotal < costoMin) {// si el acutal es menor al minimo cambio el minimo y guardo el vertice
+            if (costoTotal <= costoMin) {// si el acutal es menor al minimo cambio el minimo y guardo el vertice
+                if (costoTotal == costoMin) {
+
+                }
                 costoMin = costoTotal;
                 vLadron = v;
             }

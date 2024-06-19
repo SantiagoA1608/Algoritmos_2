@@ -3,7 +3,7 @@ import java.util.*;
 import functions.HashFunc;
 import functions.IntHashFunc;
 
-public class Ejercicio1 { // Terminado
+public class Ejercicio1 { // Terminado (Hay pedidos que ni dios sabe como no encuentra)
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
         String linea = s.nextLine();
@@ -15,6 +15,7 @@ public class Ejercicio1 { // Terminado
             String[] arr = cadena.split(" ");
             String estado = arr[0];
             int key = Integer.parseInt(arr[1]);
+
             if (estado.equals("A")) {
                 int aux = 2;
                 String value = "";
@@ -36,8 +37,10 @@ public class Ejercicio1 { // Terminado
                 }
             }
             if (estado.equals("E")) {
-                h.delete(key);
-                h.set(key, "Entregado");
+                if (h.has(key)) {
+                    h.delete(key);
+                    h.set(key, "Entregado");
+                }
             }
 
         }

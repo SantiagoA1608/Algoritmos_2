@@ -1,9 +1,9 @@
 import java.util.Scanner;
 import tads.*;
 
-public class Ejercicio4 { // Terminado
+public class Ejercicio4 {
 
-    public static void main(String args[]) {
+    public static void main(String args[]) {// TERMINADO
         Scanner s = new Scanner(System.in);
         int cantV = s.nextInt();
         int cantA = s.nextInt();
